@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salary Support Lending — Loan Eligibility Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Enter your salary to estimate your maximum loan for each tier. Transparent, no hidden fees." />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <img src="logo.jpg" alt="Salary Support Lending logo" />
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Salary Support Lending</div>
+        <div class="brand-sub">Loan Eligibility Calculator</div>
+      </div>
+    </div>
+
+    <a class="btn btn-small btn-green" href="#apply">Apply Now</a>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="step">1) Enter your salary (per payday)</h2>
+
+      <div class="form-row">
+        <label for="salary">Net salary per payday (VT)</label>
+        <input id="salary" inputmode="numeric" autocomplete="off" placeholder="e.g. 20000" />
+      </div>
+
+      <p class="hint">Calculator uses a repayment cap of <strong>25%</strong> of your salary per payday.</p>
+
+      <h2 class="step">2) When is your next payday?</h2>
+
+      <div class="form-row">
+        <label for="nextPayday">Days until your next payday</label>
+        <select id="nextPayday">
+          <option value="7">0–7 days</option>
+          <option value="14" selected>8–14 days</option>
+          <option value="21">15–21 days</option>
+          <option value="28">22–28 days</option>
+          <option value="35">29+ days</option>
+        </select>
+      </div>
+
+      <div class="rules">
+        <div class="rule ok" id="ruleAOk">✓ If your next payday is <strong>within 14 days</strong>, Tier A is available.</div>
+        <div class="rule warn" id="ruleAOff">• If your next payday is <strong>more than 14 days</strong>, you start at Tier B.</div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Loan tier results" tabindex="0">
+        <table class="tiers">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Repayment Period</th>
+              <th>Interest per pay period</th>
+              <th class="num">Max Loan (VT)</th>
+              <th class="num">Est. Repayment</th>
+            </tr>
+          </thead>
+          <tbody id="tiersBody">
+            <!-- filled by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="ticks">
+        <li>Apply online in minutes</li>
+        <li>Get repayment schedule upfront if approved</li>
+        <li>Set standing order to enable payout</li>
+      </ul>
+
+      <div class="disclaimer">
+        <em>* Calculator is an estimate. Rounded down to nearest 500 VT. Final approval depends on verification and affordability. Documents are used only for assessment.</em>
+      </div>
+
+      <div class="actions" id="apply">
+        <a class="btn btn-green btn-wide" id="applyBtn" href="#" target="_blank" rel="noopener">Apply Now</a>
+        <button class="btn btn-outline btn-wide" id="repeatBtn" type="button">Repeat Borrower Request</button>
+      </div>
+
+      <div class="mini">
+        <div class="mini-row">
+          <span>📧 <a href="mailto:info@example.com">info@example.com</a></span>
+          <span class="sep">|</span>
+          <span>📍 Port Vila, Vanuatu</span>
+        </div>
+      </div>
+
+      <a class="floating-whatsapp" href="#" id="msgBtn" aria-label="Message us on WhatsApp">
+        <span class="wa-icon">💬</span>
+        <span>Message Us</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© <span id="year"></span> Salary Support Lending</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
